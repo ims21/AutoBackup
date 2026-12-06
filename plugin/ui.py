@@ -61,7 +61,7 @@ def getLocationChoices():
 	result = []
 	for line in open('/proc/mounts', 'r'):
 		items = line.split()
-		if items[1] == '/media' or items[1].startswith('/media/'):
+		if items[1].startswith('/media/'):
 			desc = FRIENDLY.get(items[1], items[1])
 			if items[0].startswith('//'):
 				desc += ' (*)'
